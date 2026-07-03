@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TaskMaster - FocusCheck</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "var(--color-primary)",
+                        "primary-container": "var(--color-primary-container)",
+                        "on-primary": "var(--color-on-primary)",
+                        "on-primary-container": "var(--color-on-primary-container)",
+                        "secondary": "var(--color-secondary)",
+                        "background": "var(--color-background)",
+                        "surface": "var(--color-surface)",
+                        "on-surface": "var(--color-on-surface)",
+                        "on-surface-variant": "var(--color-on-surface-variant)",
+                        "outline": "var(--color-outline)",
+                        "outline-variant": "var(--color-outline-variant)",
+                        "surface-container": "var(--color-surface-container)",
+                        "surface-container-low": "var(--color-surface-container-low)",
+                        "surface-container-lowest": "var(--color-surface-container-lowest)",
+                        "surface-container-high": "var(--color-surface-container-high)",
+                        "surface-container-highest": "var(--color-surface-container-highest)",
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sidebar-width": "260px",
+                        "right-sidebar-width": "300px",
+                        "margin-mobile": "16px",
+                        "xs": "4px",
+                        "margin-desktop": "64px",
+                        "md": "24px",
+                        "sm": "12px",
+                        "xl": "80px",
+                        "gutter": "24px",
+                        "lg": "48px",
+                        "base": "8px",
+                        "stack-sm": "8px",
+                        "stack-md": "12px",
+                        "stack-lg": "24px",
+                        "container-max-width": "1100px"
+                    },
+                },
+            },
+        }
+    </script>
+    <script>
+        async function loadTasksFromBackend() {
+            const response =
+                await fetch(
+                    "http://127.0.0.1:8000/tasks/"
+                );
+            const data =
+                await response.json();
+            tasks = data;
+            console.log(tasks);
+            renderTasks();
+        }
+    </script>
+<style>
+        :root {
+            /* Periwinkle Theme (Default) */
+            --color-primary: #4c5a9d;
+            --color-primary-container: #a7b5ff;
+            --color-on-primary: #ffffff;
+            --color-on-primary-container: #364486;
+            --color-secondary: #366758;
+            --color-background: #f8f9fd;
+            --color-surface: #f8f9fd;
+            --color-on-surface: #191c1f;
+            --color-on-surface-variant: #454650;
+            --color-outline: #767681;
+            --color-outline-variant: #c6c5d2;
+            --color-surface-container: #edeef2;
+            --color-surface-container-low: #f2f3f7;
+            --color-surface-container-lowest: #ffffff;
+            --color-surface-container-high: #e7e8ec;
+            --color-surface-container-highest: #e1e2e6;
+        }
+
+        [data-theme="forest"] {
+            --color-primary: #386a20;
+            --color-primary-container: #b8f397;
+            --color-on-primary: #ffffff;
+            --color-on-primary-container: #042100;
+            --color-secondary: #55624c;
+            --color-background: #fdfdf5;
+            --color-surface: #fdfdf5;
+            --color-on-surface: #191c13;
+            --color-on-surface-variant: #43483e;
+            --color-outline: #73796e;
+            --color-outline-variant: #c3c8bb;
+            --color-surface-container: #f0f1e8;
+            --color-surface-container-low: #f6f7ed;
+            --color-surface-container-lowest: #ffffff;
+            --color-surface-container-high: #eaece2;
+            --color-surface-container-highest: #e4e6dc;
+        }
+
+        [data-theme="sunset"] {
+            --color-primary: #8f4c00;
+            --color-primary-container: #ffdcbe;
+            --color-on-primary: #ffffff;
+            --color-on-primary-container: #2e1500;
+            --color-secondary: #745b3f;
+            --color-background: #fffbff;
+            --color-surface: #fffbff;
+            --color-on-surface: #201b16;
+            --color-on-surface-variant: #52443c;
+            --color-outline: #85736b;
+            --color-outline-variant: #d7c2b8;
+            --color-surface-container: #f9ede7;
+            --color-surface-container-low: #fef3ed;
+            --color-surface-container-lowest: #ffffff;
+            --color-surface-container-high: #f4e7e1;
+            --color-surface-container-highest: #eee2db;
+        }
+
+        [data-theme="midnight"] {
+            --color-primary: #6d53ac;
+            --color-primary-container: #ebddff;
+            --color-on-primary: #ffffff;
+            --color-on-primary-container: #250059;
+            --color-secondary: #625b71;
+            --color-background: #fef7ff;
+            --color-surface: #fef7ff;
+            --color-on-surface: #1d1a22;
+            --color-on-surface-variant: #49454f;
+            --color-outline: #7a757f;
+            --color-outline-variant: #cbc4cf;
+            --color-surface-container: #f7eff7;
+            --color-surface-container-low: #fdf7ff;
+            --color-surface-container-lowest: #ffffff;
+            --color-surface-container-high: #f1e9f1;
+            --color-surface-container-highest: #ebe3eb;
+        }
+
+        .dark {
+            --color-primary: #b9c3ff;
+            --color-primary-container: #334283;
+            --color-on-primary: #192a72;
+            --color-on-primary-container: #dde1ff;
+            --color-secondary: #b6ebd8;
+            --color-background: #111318;
+            --color-surface: #111318;
+            --color-on-surface: #e1e2e6;
+            --color-on-surface-variant: #c6c5d2;
+            --color-outline: #90909a;
+            --color-outline-variant: #45464f;
+            --color-surface-container: #1d1e26;
+            --color-surface-container-low: #191c1f;
+            --color-surface-container-lowest: #0c0e12;
+            --color-surface-container-high: #272a2f;
+            --color-surface-container-highest: #32353a;
+        }
+
+        body { 
+            font-family: 'Manrope', sans-serif; 
+            background-color: var(--color-background);
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .task-checkbox:checked + div span.task-text {
+            text-decoration: line-through;
+            opacity: 0.5;
+        }
+        .custom-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+        .streak-glow {
+            box-shadow: 0 10px 30px -10px rgba(251, 191, 36, 0.5);
+        }
+        @media (max-width: 768px) {
+            .sidebar-hidden {
+                transform: translateX(-100%);
+            }
+            .sidebar-visible {
+                transform: translateX(0);
+            }
+            main {
+                margin-left: 0 !important;
+            }
+        }
+        .transition-transform {
+            transition: transform 0.3s ease-in-out;
+        }
+        /* Custom Checkbox */
+        .task-checkbox {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            border: 2px solid #767681;
+            border-radius: 4px;
+            cursor: pointer;
+            position: relative;
+            background-color: white;
+            transition: all 0.2s;
+        }
+        .task-checkbox:checked {
+            background-color: #4c5a9d;
+            border-color: #4c5a9d;
+        }
+        .task-checkbox:checked::after {
+            content: 'X';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-typewriter">
+//login     
+<div id="loginScreen"
+    class="fixed inset-0 flex items-center justify-center bg-background z-[200]">
+    <div class="bg-surface-container p-10 rounded-2xl w-[350px] text-center">
+        <h1 class="text-3xl font-bold mb-6 text-primary">
+            TaskMaster
+        </h1>
+        <input
+            id="usernameInput"
+            type="text"
+            placeholder="Username"
+            class="w-full p-3 rounded-lg border mb-4 text-black"
+        >
+        <input
+            id="passwordInput"
+            type="password"
+            placeholder="Password"
+            class="w-full p-3 rounded-lg border mb-6 text-black"
+        >
+        <div class="flex gap-3">
+            <button
+                onclick="loginUser()"
+                class="flex-1 bg-primary text-white py-3 rounded-lg font-bold">
+                Login
+            </button>
+            <button
+                onclick="signupUser()"
+                class="flex-1 border border-primary text-primary py-3 rounded-lg font-bold">
+                Sign Up
+            </button>
+        </div>
+    </div>
+</div>
+<!-- SideNavBar Anchor -->
+<div id="appContainer">
+<aside id="sidebar" class="w-sidebar-width h-screen fixed left-0 top-0 bg-surface-container-low flex flex-col p-gutter z-50 transition-transform translate-x-0">
+<div class="mb-stack-lg flex justify-between items-center">
+    <div>
+        <h1 class="text-2xl font-bold text-primary">TaskMaster</h1>
+        <p class="text-xs text-secondary uppercase tracking-wider">Productivity Focus</p>
+    </div>
+    <button class="md:hidden" onclick="toggleSidebar()">
+        <span class="material-symbols-outlined">close</span>
+    </button>
+</div>
+<nav class="flex-1 space-y-stack-sm overflow-y-auto">
+<div id="cat-personal" onclick="setCategory('Personal')" class="bg-primary-container text-on-primary-container rounded-lg font-bold p-stack-md flex items-center gap-stack-md cursor-pointer transition-all active:scale-95 category-item">
+<span class="material-symbols-outlined">person</span>
+<span class="text-sm">Personal</span>
+</div>
+<div id="cat-work" onclick="setCategory('Work')" class="text-on-surface-variant hover:bg-surface-container-high rounded-lg p-stack-md flex items-center gap-stack-md cursor-pointer transition-all active:scale-95 category-item">
+<span class="material-symbols-outlined">work</span>
+<span class="text-sm">Work</span>
+</div>
+<div id="cat-grocery" onclick="setCategory('Grocery')" class="text-on-surface-variant hover:bg-surface-container-high rounded-lg p-stack-md flex items-center gap-stack-md cursor-pointer transition-all active:scale-95 category-item">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="text-sm">Grocery</span>
+</div>
+</nav>
+<div class="mt-auto space-y-stack-sm pt-stack-lg border-t border-outline-variant">
+<div onclick="toggleSettings()" class="text-on-surface-variant hover:bg-surface-container-high rounded-lg p-stack-md flex items-center gap-stack-md cursor-pointer transition-all active:scale-95">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm">Settings & Themes</span>
+</div>
+<div id="profileSection" class="flex items-center gap-stack-md p-stack-md mt-stack-md bg-surface-container-high rounded-xl cursor-pointer" onclick="logoutUser()">
+<div id="userAvatarContainer">
+    <span class="material-symbols-outlined text-3xl text-primary">account_circle</span>
+</div>
+<div class="overflow-hidden flex-1">
+<p id="userName" class="text-sm font-bold truncate">Guest User</p>
+<p id="userStatus" class="text-xs text-secondary truncate">Click to Login</p>
+</div>
+<span id="authIcon" class="material-symbols-outlined text-sm">login</span>
+</div>
+</div>
+</aside>
+
+<!-- Main Content Shell -->
+<main class="md:ml-sidebar-width lg:mr-right-sidebar-width min-h-screen pb-20">
+<!-- TopAppBar Anchor -->
+<header class="sticky top-0 z-40 bg-surface/80 backdrop-blur-md flex justify-between items-center px-gutter py-stack-lg max-w-container-max-width mx-auto">
+<div class="flex items-center gap-4">
+    <button
+    class="text-on-surface-variant"
+    onclick="toggleSidebar()">
+    <span class="material-symbols-outlined">
+        menu
+    </span>
+    </button>
+    <h2 class="text-2xl md:text-3xl font-bold text-on-surface">FocusCheck</h2>
+</div>
+<div class="flex items-center gap-gutter">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input id="searchInput" oninput="renderTasks()" class="pl-10 pr-4 py-2 bg-surface-container border border-outline-variant rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all w-64" placeholder="Search tasks..." type="text"/>
+</div>
+<div class="flex items-center gap-stack-lg">
+    <button onclick="toggleDarkMode()" class="p-2 rounded-full hover:bg-surface-container-high transition-colors">
+        <span id="darkModeIcon" class="material-symbols-outlined">light_mode</span>
+    </button>
+    <button onclick="toggleRightSidebar()">
+        <span class="material-symbols-outlined">calendar_today</span>
+    </button>
+</div>
+</div>
+</header>
+
+<!-- Canvas Area -->
+<div class="max-w-[1100px] mx-auto px-gutter py-stack-lg">
+<!-- Date Heading -->
+<div class="mb-10">
+<p id="currentCategory" class="text-xs text-primary font-bold tracking-widest uppercase mb-2">Personal Focus</p>
+<h3 id="currentDateDisplay" class="text-3xl md:text-5xl font-bold text-on-surface">Today</h3>
+</div>
+
+<!-- Task List Section -->
+<div class="space-y-stack-md">
+<!-- Expanded Add Task -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 mb-8 custom-shadow">
+    <div class="flex items-center gap-4 mb-4">
+        <span class="material-symbols-outlined text-primary">add_task</span>
+        <input class="w-full bg-transparent border-none focus:ring-0 text-xl font-medium" id="newTaskInput" placeholder="What needs to be done?" type="text"/>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="flex flex-col gap-1">
+            <label class="text-[10px] uppercase tracking-wider font-bold text-outline">Start Date</label>
+            <input type="date" id="startDateInput" class="bg-surface-container border-none rounded-lg text-sm p-2 focus:ring-2 focus:ring-primary">
+        </div>
+        <div class="flex flex-col gap-1">
+            <label class="text-[10px] uppercase tracking-wider font-bold text-outline">Due Date & Time</label>
+            <input type="datetime-local" id="dueDateInput" class="bg-surface-container border-none rounded-lg text-sm p-2 focus:ring-2 focus:ring-primary">
+        </div>
+
+        <div class="flex flex-col gap-1">
+            <label class="text-[10px] uppercase tracking-wider font-bold text-outline">
+                Priority
+            </label>
+            <select
+                id="priorityInput"
+                class="bg-surface-container border-none rounded-lg text-sm p-2 focus:ring-2 focus:ring-primary">
+
+                <option value="Low">
+                    Low Priority
+                </option>
+
+                <option value="Medium" selected>
+                    Medium Priority
+                </option>
+
+                <option value="High">
+                    High Priority
+                </option>
+            </select>
+        </div>
+
+
+    </div>
+    <div class="mt-4 flex justify-end">
+        <button onclick="addTask()" class="bg-primary text-on-primary px-6 py-2 rounded-lg font-bold hover:opacity-90 active:scale-95 transition-all flex items-center gap-2">
+            <span class="material-symbols-outlined">add</span> Add Task
+        </button>
+    </div>
+</div>
+
+<div class="space-y-stack-sm" id="taskList">
+    <!-- Tasks will be rendered here -->
+</div>
+</div>
+</div>
+</main>
+
+<!-- Right Sidebar for Calendar & Notifications -->
+<aside id="rightSidebar" class="w-right-sidebar-width h-screen fixed right-0 top-0 bg-surface-container-lowest border-l border-outline-variant flex flex-col p-6 z-40 transition-transform translate-x-0 overflow-y-auto">
+    <div class="flex justify-between items-center mb-8">
+        <h3 class="text-xl font-bold text-on-surface">Calendar</h3>
+        <button onclick="toggleRightSidebar()">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+    </div>
+
+    <!-- Mini Calendar -->
+    <div id="calendarContainer" class="mb-10 select-none">
+        <div class="flex justify-between items-center mb-4">
+            <h4 id="calendarMonth" class="font-bold text-sm">May 2026</h4>
+            <div class="flex gap-2">
+                <span onclick="prevMonth()" class="material-symbols-outlined cursor-pointer hover:bg-surface-container text-sm p-1 rounded">chevron_left</span>
+                <span onclick="nextMonth()" class="material-symbols-outlined cursor-pointer hover:bg-surface-container text-sm p-1 rounded">chevron_right</span>
+            </div>
+        </div>
+        <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-outline mb-2">
+            <div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div>
+        </div>
+        <div id="calendarDays" class="grid grid-cols-7 gap-1"></div>
+    </div>
+
+    <div class="border-t border-outline-variant pt-8">
+        <h3 class="text-xl font-bold text-on-surface mb-4">Reminders</h3>
+        <div id="notificationList" class="space-y-4">
+            <!-- Notifications will appear here -->
+            <p class="text-xs text-outline italic">No upcoming reminders</p>
+        </div>
+    </div>
+</aside>
+
+<!-- Settings/Theme Modal -->
+<div id="settingsModal" class="fixed inset-0 bg-black/50 z-[100] hidden items-center justify-center p-4">
+    <div class="bg-surface-container-lowest rounded-2xl w-full max-w-md p-8 shadow-2xl">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="text-2xl font-bold">Settings</h3>
+            <span class="material-symbols-outlined cursor-pointer" onclick="toggleSettings()">close</span>
+        </div>
+        
+        <div class="space-y-6">
+            <div>
+                <label class="block text-sm font-bold mb-3 uppercase tracking-widest text-outline">Color Theme</label>
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="setTheme('default')" class="flex items-center gap-3 p-3 rounded-xl border border-outline-variant hover:bg-surface-container transition-all">
+                        <div class="w-4 h-4 rounded-full bg-[#4c5a9d]"></div>
+                        <span class="text-sm font-medium">Periwinkle</span>
+                    </button>
+                    <button onclick="setTheme('forest')" class="flex items-center gap-3 p-3 rounded-xl border border-outline-variant hover:bg-surface-container transition-all">
+                        <div class="w-4 h-4 rounded-full bg-[#386a20]"></div>
+                        <span class="text-sm font-medium">Forest</span>
+                    </button>
+                    <button onclick="setTheme('sunset')" class="flex items-center gap-3 p-3 rounded-xl border border-outline-variant hover:bg-surface-container transition-all">
+                        <div class="w-4 h-4 rounded-full bg-[#8f4c00]"></div>
+                        <span class="text-sm font-medium">Sunset</span>
+                    </button>
+                    <button onclick="setTheme('midnight')" class="flex items-center gap-3 p-3 rounded-xl border border-outline-variant hover:bg-surface-container transition-all">
+                        <div class="w-4 h-4 rounded-full bg-[#6d53ac]"></div>
+                        <span class="text-sm font-medium">Midnight</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="pt-6 border-t border-outline-variant">
+                <p class="text-[10px] text-outline text-center uppercase tracking-widest">TaskMaster v2.0</p>
+            </div>
+        </div>
+    </div>
+</div>
+</main>
+<script>
+    // State Management
+    let tasks = [];
+    let currentUser = JSON.parse(localStorage.getItem('user')) || null; //check the browser storage for logged-in user
+    let users = JSON.parse(localStorage.getItem('users')) || [];
+    //if current user in missing, undefined, null, tasks is empty and return
+    function loadUserTasks(){
+        if (!currentUser){
+            tasks = [];
+            return
+        }
+        tasks = JSON.parse(
+            localStorage.getItem(`tasks.${currentUser}`)
+            ) || []; //if not then get the tasks for that particular user
+    }
+    let currentCategory = "Personal";
+    let selectedDate = new Date();
+    let currentMonth = new Date();
+    let isDarkMode = localStorage.getItem('darkMode') === 'true';
+    let currentTheme = localStorage.getItem('theme') || 'default';
+    let user = JSON.parse(localStorage.getItem('user')) || null;
+    let expandedTaskId = null;
+    let draggedTaskId = null; //which task is currently being dragged
+
+    // Initialization
+    function init() {
+
+        if (!currentUser) {
+            showLoginScreen();
+            return;
+        }
+        loadTasksFromBackend();
+        loadUserTasks();
+        showApp();
+        applyTheme();
+        renderCalendar();
+        renderTasks();
+        updateAuthUI();
+        startReminderCheck();
+
+        document.getElementById('startDateInput').value = new Date().toISOString().split('T')[0];
+
+        document.getElementById('dueDateInput').value = new Date().toISOString().split('T')[0] + "T23:59";
+    }
+
+    // --- UI Helpers ---
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebar');
+        const main = document.querySelector('main');
+        sidebar.classList.toggle('-translate-x-full');
+        main.classList.toggle('md:ml-sidebar-width');
+    }
+
+    function toggleRightSidebar() {
+        const sidebar = document.getElementById('rightSidebar');
+        const main = document.querySelector('main');
+        sidebar.classList.toggle('translate-x-full');
+        main.classList.toggle('lg:mr-right-sidebar-width');
+    }
+
+    function toggleSettings() {
+        const modal = document.getElementById('settingsModal');
+        modal.classList.toggle('hidden');
+        modal.classList.toggle('flex');
+    }
+
+    // --- Theme & Mode Logic ---
+    function toggleDarkMode() {
+        isDarkMode = !isDarkMode;
+        localStorage.setItem('darkMode', isDarkMode);
+        applyTheme();
+    }
+
+    function setTheme(theme) {
+        currentTheme = theme;
+        localStorage.setItem('theme', theme);
+        applyTheme();
+    }
+
+    function applyTheme() {
+        const html = document.documentElement;
+        if (isDarkMode) {
+            html.classList.add('dark');
+            document.getElementById('darkModeIcon').innerText = 'dark_mode';
+        } else {
+            html.classList.remove('dark');
+            document.getElementById('darkModeIcon').innerText = 'light_mode';
+        }
+        html.setAttribute('data-theme', currentTheme);
+    }
+
+    // --- Auth Logic ---
+
+   function updateAuthUI() {
+
+        const nameEl = document.getElementById('userName');
+        const statusEl = document.getElementById('userStatus');
+        const iconEl = document.getElementById('authIcon');
+        const avatarEl = document.getElementById('userAvatarContainer');
+
+        if (currentUser) {
+            nameEl.innerText = currentUser.name;
+            statusEl.innerText = "Logged In";
+            iconEl.innerText = "logout";
+            avatarEl.innerHTML =
+                `<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white font-bold">
+                    ${currentUser.name[0]}
+                </div>`;
+
+        } else {
+            nameEl.innerText = "Guest User";
+            statusEl.innerText = "Click to Login";
+            iconEl.innerText = "login";
+            avatarEl.innerHTML =
+                `<span class="material-symbols-outlined text-3xl text-primary">
+                    account_circle
+                </span>`;
+        }
+    }
+
+    // --- Calendar Logic ---
+    function renderCalendar() {
+        const daysContainer = document.getElementById('calendarDays');
+        const monthLabel = document.getElementById('calendarMonth');
+        
+        daysContainer.innerHTML = '';
+        const year = currentMonth.getFullYear();
+        const month = currentMonth.getMonth();
+        
+        monthLabel.innerText = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).format(currentMonth);
+        
+        const firstDay = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        
+        // Fill empty days
+        for (let i = 0; i < firstDay; i++) {
+            daysContainer.innerHTML += `<div></div>`;
+        }
+        
+        for (let day = 1; day <= daysInMonth; day++) {
+            const isToday = day === new Date().getDate() && month === new Date().getMonth() && year === new Date().getFullYear();
+            const isSelected = day === selectedDate.getDate() && month === selectedDate.getMonth() && year === selectedDate.getFullYear();
+            
+            daysContainer.innerHTML += `
+                <div onclick="selectDate(${day})" class="aspect-square flex items-center justify-center text-[11px] rounded-full cursor-pointer transition-all
+                    ${isToday ? 'border border-primary text-primary font-bold' : ''}
+                    ${isSelected ? 'bg-primary text-on-primary font-bold scale-110' : 'hover:bg-surface-container'}">
+                    ${day}
+                </div>
+            `;
+        }
+    }
+
+    function selectDate(day) {
+        selectedDate = new Date(currentMonth.getFullYear(), currentMonth.getMonth(), day);
+        renderCalendar();
+        renderTasks();
+        
+        const options = { weekday: 'long', month: 'long', day: 'numeric' };
+        const formatted = selectedDate.toDateString() === new Date().toDateString() ? 'Today' : selectedDate.toLocaleDateString('en-US', options);
+        document.getElementById('currentDateDisplay').innerText = formatted;
+    }
+
+    function prevMonth() {
+        currentMonth.setMonth(currentMonth.getMonth() - 1);
+        renderCalendar();
+    }
+
+    function nextMonth() {
+        currentMonth.setMonth(currentMonth.getMonth() + 1);
+        renderCalendar();
+    }
+
+    // --- Task Logic ---
+    function setCategory(category) {
+        currentCategory = category;
+        document.getElementById('currentCategory').innerText = `${category} Focus`;
+        
+        document.querySelectorAll('.category-item').forEach(item => {
+            item.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-bold');
+            item.classList.add('text-on-surface-variant', 'hover:bg-surface-container-high');
+        });
+        
+        const activeId = `cat-${category.toLowerCase()}`;
+        const activeItem = document.getElementById(activeId);
+        if (activeItem) {
+            activeItem.classList.add('bg-primary-container', 'text-on-primary-container', 'font-bold');
+            activeItem.classList.remove('text-on-surface-variant', 'hover:bg-surface-container-high');
+        }
+
+        renderTasks();
+        if (window.innerWidth < 768) toggleSidebar();
+    }
+
+    async function addTask() {
+
+        const text =
+            document.getElementById(
+                'newTaskInput'
+            ).value;
+        const priority =
+            document.getElementById(
+                'priorityInput'
+            ).value;
+        if (!text.trim()) return;
+
+        const response =
+            await fetch(
+                "http://127.0.0.1:8000/tasks/create/",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+                    body: JSON.stringify({
+                        title: text,
+                        category: currentCategory,
+                        priority: priority
+                    })
+                }
+            );
+        const result =
+            await response.json();
+        console.log(result);
+        document.getElementById(
+            'newTaskInput'
+        ).value = '';
+        await loadTasksFromBackend();
+    }
+
+    function toggleTask(id) {
+        const task = tasks.find(t => t.id === id);
+        if (task) {
+            task.completed = !task.completed;
+            saveTasks();
+            renderTasks();
+        }
+    }
+
+    async function deleteTask(id) {
+        console.log("DELETE CLICKED:", id);
+        const confirmed =
+            confirm(
+                "Delete this task?"
+            );
+        if (!confirmed) return;
+        const response =
+            await fetch(
+                `http://127.0.0.1:8000/tasks/delete/${id}/`,
+                {
+                    method: "DELETE"
+                }
+            );
+        const result =
+            await response.json();
+        console.log(result);
+        await loadTasksFromBackend();
+    }
+
+   async function editTask(id) {
+        const task =
+            tasks.find(t => t.id === id);
+        if (!task) return;
+        const newTitle =
+            prompt(
+                "Edit task title:",
+                task.title
+            );
+        if (!newTitle) return;
+        const response =
+            await fetch(
+                `http://127.0.0.1:8000/update/${id}/`,
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+                    body: JSON.stringify({
+                        title: newTitle,
+                        category: task.category,
+                        priority: task.priority
+                    })
+                }
+            );
+        const result =
+            await response.json();
+        console.log(result);
+        await loadTasksFromBackend();
+    }
+
+    function toggleExpand(id) {
+        if (currentCategory !== 'Personal') return;
+        expandedTaskId = expandedTaskId === id ? null : id;
+        renderTasks();
+    }
+
+    function dragTask(event, id) {
+        draggedTaskId = id;
+        event.target.classList.add('opacity-50');
+    }
+
+    function allowDrop(event) {
+        event.preventDefault();
+    }
+
+    function dropTask(event, targetId) {
+
+        event.preventDefault();
+        if (draggedTaskId === targetId)
+            return;
+        const draggedIndex =
+            tasks.findIndex(
+                t => t.id === draggedTaskId
+            );
+
+        const targetIndex =
+            tasks.findIndex(
+                t => t.id === targetId
+            );
+
+        const draggedTask =
+            tasks[draggedIndex];
+
+        // Remove dragged task
+        tasks.splice(draggedIndex, 1);
+        // Insert into new position
+        tasks.splice(targetIndex, 0, draggedTask);
+        saveTasks();
+        renderTasks();
+        draggedTaskId = null;
+    }
+
+    function saveTasks() {
+        if (!currentUser) return
+
+        localStorage.setItem(`tasks_${currentUser.name}`, JSON.stringify(tasks));
+    }
+
+    function renderTasks() {
+        const list = document.getElementById('taskList');
+        const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+        
+        const dateStr = selectedDate.toISOString().split('T')[0];
+
+       const filteredTasks = tasks.filter(t => {
+            return t.category === currentCategory;
+        });
+
+        if (filteredTasks.length === 0) {
+            list.innerHTML = `<div class="text-center py-20 opacity-30 flex flex-col items-center gap-4">
+                <span class="material-symbols-outlined text-6xl">event_busy</span>
+                <p>No tasks scheduled for this day.</p>
+            </div>`;
+            return;
+        }
+
+        list.innerHTML = filteredTasks.map(task => {
+            const isExpanded = expandedTaskId === task.id;
+            const isPersonal = task.category === 'Personal';
+            
+            return `
+                <div 
+                    draggable="true"
+                    ondragstart="dragTask(event, ${task.id})"
+                    ondragover="allowDrop(event)"
+                    ondrop="dropTask(event, ${task.id})"
+                    class="group
+                    bg-surface-container-lowest
+                    border
+                    border-outline-variant
+                    rounded-xl
+                    overflow-hidden
+                    transition-all
+                    hover:shadow-md
+                    cursor-grab active:cursor-grabbing
+
+                    ${
+                        task.priority === 'High'
+                        ? 'border-l-4 border-l-red-500'
+
+                        : task.priority === 'Medium'
+                        ? 'border-l-4 border-l-yellow-400'
+
+                        : 'border-l-4 border-l-green-500'
+                    }
+
+                    ${isExpanded ? 'ring-2 ring-primary' : ''}">
+                    <div onclick="toggleExpand(${task.id})" class="p-4 flex items-center gap-4 cursor-pointer">
+                        <input type="checkbox" ${task.completed ? 'checked' : ''} 
+                            onclick="event.stopPropagation(); toggleTask(${task.id})"
+                            class="w-5 h-5 rounded border-outline accent-primary">
+                        
+                        <div class="flex-1">
+                            <h4 class="text-sm font-semibold ${task.completed ? 'line-through opacity-50' : ''}">${task.title}</h4>
+                            <div class="flex items-center gap-3 mt-1">
+                                <span class="text-[10px] text-outline flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-xs">schedule</span>
+                                    ${task.dueDate ? new Date(task.dueDate).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'No time'}
+                                    <span class="
+                                        px-2 py-1 rounded-full text-[10px] font-bold
+                                        ${task.priority === 'High'
+                                            ? 'bg-red-500 text-white'
+                                            : task.priority === 'Medium'
+                                            ? 'bg-yellow-400 text-black'
+                                            : 'bg-green-500 text-white'}
+                                    ">
+                                        ${task.priority || 'Medium'}
+                                    </span>
+                                </span>
+                                ${isPersonal ? `<span class="text-[10px] text-primary font-bold uppercase tracking-tighter">${isExpanded ? 'Click to close' : 'Click to expand'}</span>` : ''}
+                            </div>
+                        </div>
+            
+                        <div class="flex items-center gap-2">
+                            <button
+                                onclick="event.stopPropagation(); editTask(${task.id})"
+                                class="opacity-0 group-hover:opacity-100 p-2 hover:bg-blue-100 hover:text-blue-600 rounded-full transition-all">
+                                <span class="material-symbols-outlined text-sm">
+                                    edit
+                                </span>
+                            </button>
+
+                            <button
+                                onclick="event.stopPropagation(); deleteTask(${task.id})"
+                                class="opacity-0 group-hover:opacity-100 p-2 hover:bg-red-100 hover:text-red-600 rounded-full transition-all">
+                                <span class="material-symbols-outlined text-sm">
+                                    delete
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    ${isExpanded ? `
+                        <div class="px-4 pb-4 pt-2 border-t border-outline-variant bg-surface-container-low animate-in slide-in-from-top-2 duration-300">
+                            <p class="text-xs text-on-surface-variant mb-2"><strong>Start:</strong> ${task.startDate}</p>
+                            <p class="text-xs text-on-surface-variant mb-2"><strong>Due:</strong> ${task.dueDate.replace('T', ' ')}</p>
+                            <div class="mt-4">
+                                <label class="text-[10px] font-bold uppercase text-outline">Notes</label>
+                                <textarea onchange="updateNotes(${task.id}, this.value)" class="w-full bg-transparent border-none focus:ring-0 text-sm p-0 mt-1 h-20 placeholder:italic" placeholder="Add some notes here...">${task.notes || ''}</textarea>
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }).join('');
+    }
+
+    function updateNotes(id, notes) {
+        const task = tasks.find(t => t.id === id);
+        if (task) {
+            task.notes = notes;
+            saveTasks();
+        }
+    }
+
+    // --- Notifications/Reminders Logic ---
+    function startReminderCheck() {
+        setInterval(() => {
+            const now = new Date();
+            const oneHourLater = new Date(now.getTime() + 60 * 60 * 1000);
+            
+            const upcoming = tasks.filter(t => {
+                if (t.completed || !t.dueDate) return false;
+                const due = new Date(t.dueDate);
+                // Check if due in exactly 1 hour (within a 1 minute window)
+                const diff = due - now;
+                return diff > 59 * 60 * 1000 && diff < 61 * 60 * 1000;
+            });
+
+            if (upcoming.length > 0) {
+                upcoming.forEach(task => {
+                    showNotification(task);
+                });
+            }
+            
+            updateRemindersSidebar();
+        }, 60000); // Check every minute
+        
+        updateRemindersSidebar();
+    }
+
+    function showNotification(task) {
+        // Browser notification if permitted
+        if (Notification.permission === "granted") {
+            new Notification("Task Reminder", { body: `"${task.title}" is due in 1 hour!` });
+        } else if (Notification.permission !== "denied") {
+            Notification.requestPermission();
+        }
+        
+        // Alert as fallback
+        alert(`Final Reminder: "${task.title}" is due in 1 hour!`);
+    }
+
+    function updateRemindersSidebar() {
+        const container = document.getElementById('notificationList');
+        const now = new Date();
+        
+        const soon = tasks.filter(t => {
+            if (t.completed || !t.dueDate) return false;
+            const due = new Date(t.dueDate);
+            return due > now && (due - now) < 24 * 60 * 60 * 1000; // Next 24 hours
+        }).sort((a, b) => new Date(a.dueDate) - new Date(b.dueDate));
+
+        if (soon.length === 0) {
+            container.innerHTML = `<p class="text-xs text-outline italic">No upcoming reminders</p>`;
+            return;
+        }
+
+        container.innerHTML = soon.map(t => {
+            const due = new Date(t.dueDate);
+            const diffMin = Math.round((due - now) / 60000);
+            const timeStr = diffMin < 60 ? `${diffMin}m` : `${Math.round(diffMin/60)}h`;
+            
+            return `
+                <div class="flex items-center gap-3 p-3 bg-surface-container rounded-lg border-l-4 border-primary">
+                    <div class="flex-1">
+                        <p class="text-xs font-bold truncate">${t.text}</p>
+                        <p class="text-[10px] text-outline">In ${timeStr}</p>
+                    </div>
+                    <span class="material-symbols-outlined text-primary text-sm">notifications_active</span>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function showLoginScreen() {
+        document.getElementById('loginScreen').style.display = 'flex';
+        document.getElementById('appContainer').style.display = 'none';
+    }
+
+    function showApp() {
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('appContainer').style.display = 'block';
+    }
+
+    function signupUser() {
+        const username =
+            document.getElementById('usernameInput')
+            .value.trim();
+        const password =
+            document.getElementById('passwordInput')
+            .value.trim();
+        if (!username || !password) {
+            alert("Please fill all fields");
+            return;
+        }
+        const existingUser =
+            users.find(u => u.username === username);
+        if (existingUser) {
+            alert("Username already exists");
+            return;
+        }
+        const newUser = {
+            username: username,
+            password: password
+        };
+        users.push(newUser);
+        localStorage.setItem(
+            'users',
+            JSON.stringify(users)
+        );
+        alert("Account created successfully!");
+    }
+
+    function loginUser() {
+        const username =
+            document.getElementById('usernameInput')
+            .value.trim();
+        const password =
+            document.getElementById('passwordInput')
+            .value.trim();
+        if (!username || !password) {
+            alert("Please fill all fields");
+            return;
+        }
+        const foundUser =
+            users.find(u => u.username === username);
+        if (!foundUser) {
+            alert("User not found");
+            return;
+        }
+        if (foundUser.password !== password) {
+            alert("Wrong password");
+            return;
+        }
+        currentUser = {
+            name: username
+        };
+        localStorage.setItem(
+            'user',
+            JSON.stringify(currentUser)
+        );
+        loadUserTasks();
+        showApp();
+        updateAuthUI();
+        renderTasks();
+    }
+
+    function logoutUser() {
+        currentUser = null;
+        tasks = [];
+        localStorage.removeItem('user');
+        showLoginScreen();
+        updateAuthUI();
+    }
+
+    // Initialize the app
+    window.onload = init;
+</script>
+</div> 
+</body>
+</html>
